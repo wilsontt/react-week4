@@ -10,7 +10,12 @@
  * @param {Function} onRemoveImage - 刪除圖片處理函數
  */
 
-function ProductForm() = {
+function ProductForm({ 
+    modalType, templateData, productModalRef, handleModalInputChange, 
+    handleModalImageChange, handleAddImage, handleRemoveImage, closeModal, 
+    deleteProduct, updateProduct }) {
+
+    // 優化 ProductForm 元件，將產品新增/編輯表單功能，封裝成 ProductForm 元件，並在 ProductEditPage 中使用。
     return (
         <>
             {/* 建立 Modal 表單元件 */}

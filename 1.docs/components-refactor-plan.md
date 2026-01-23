@@ -22,8 +22,8 @@
 - `src/App.jsx` (301 行)
 
 **新建的元件檔案**：
-- `src/components/common/ProductTable.jsx` - 產品列表表格元件
-- `src/components/common/ProductDetailCard.jsx` - 產品詳細資訊卡片元件
+- [X] `src/components/common/ProductTable.jsx` - 產品列表表格元件
+- [X] `src/components/common/ProductDetailCard.jsx` - 產品詳細資訊卡片元件
 - `src/components/common/ProductModal.jsx` - 產品維護 Modal 元件
 - `src/components/common/ProductForm.jsx` - 產品表單元件
 - `src/components/common/ImageManager.jsx` - 圖片管理元件
