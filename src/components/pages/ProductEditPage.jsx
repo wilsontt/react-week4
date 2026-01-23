@@ -4,6 +4,7 @@ import axios from 'axios';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 import ProductTable from '../common/ProductTable';
 import ProductForm from '../common/ProductForm';
+import Pagination from '../common/Pagination';
 
 import * as bootstrap from 'bootstrap'
 import "../../assets/style.css"
@@ -38,14 +39,19 @@ const ProductEditPage = () => {
     const [templateData, setTemplateData] = useState(INITIAL_TEMPLATE_DATA);
     const [modalType, setModalType] = useState(""); // create: 新增, edit: 編輯, delete: 刪除
 
+    // 分頁資料
+    const [pagination, setPagination] = useState({});
+
     // 取得產品資料
     const [products, setProducts] = useState([]);
-    const getProducts = async () => {
+    const getProducts = async (page = 1) => {
         try {
             const response =  await axios.get(
-                `${API_BASE}/api/${API_PATH}/admin/products`
+                `${API_BASE}/api/${API_PATH}/admin/products?page=${page}`
             );
             setProducts(response.data.products);
+            // 取得資料後，設定分頁資料。
+            setPagination(response.data.pagination);
         } catch (error) {
             console.error('取得產品資料失敗', error);
         }
@@ -146,30 +152,31 @@ const ProductEditPage = () => {
         });
     };
 
-        // 編輯圖片-新增圖片
-        const handleAddImage = () => {
-            setTemplateData((pre) => { 
-                const newImage = [...pre.imagesUrl];
-                newImage.push(""); // 滿足上述 if 條件，自動新增一個空的Input輸入框。
-                return {
-                    ...pre,
-                    imagesUrl: newImage,
-                }
-            });
-        };
-        
-        // 編輯圖片-刪除圖片
-        const handleRemoveImage = () => {
-            setTemplateData((pre) => {
-                const newImage = [...pre.imagesUrl];
-                newImage.pop();
-                return {
-                    ...pre, 
-                    imagesUrl: newImage,
-                };
-            });
-        };
+    // 編輯圖片-新增圖片
+    const handleAddImage = () => {
+        setTemplateData((pre) => { 
+            const newImage = [...pre.imagesUrl];
+            newImage.push(""); // 滿足上述 if 條件，自動新增一個空的Input輸入框。
+            return {
+                ...pre,
+                imagesUrl: newImage,
+            }
+        });
+    };
+    
+    // 編輯圖片-刪除圖片
+    const handleRemoveImage = () => {
+        setTemplateData((pre) => {
+            const newImage = [...pre.imagesUrl];
+            newImage.pop();
+            return {
+                ...pre, 
+                imagesUrl: newImage,
+            };
+        });
+    };
 
+        
 
     // 建立 axios 要接收的資料格式。
     const productData = {
@@ -288,6 +295,8 @@ const ProductEditPage = () => {
                 </div>
                 {/* 將 ProductEditPage 的產品列表功能，封裝成 ProductTable 元件，並在 ProductEditPage 中使用。 */}
                 <ProductTable products={products} columns={columns} />
+                {/* 分頁元件, 傳入分頁資料及分頁變更事件處理函數 */}
+                <Pagination pagination={pagination} onChangePage={getProducts} />
             </div>
 
             {/* 建立 Modal 表單元件 */}

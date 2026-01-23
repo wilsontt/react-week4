@@ -188,11 +188,16 @@ function ProductForm({
                                                             id="origin_price"
                                                             type="number"
                                                             min="0"
+                                                            // 在輸入價格時，透過 replace 來限制不能輸入負數
+                                                            // onInput={(e) => e.target.value = e.target.value.replace(/-/g, '')}
                                                             className="form-control"
                                                             placeholder="請輸入原價"
                                                             value={templateData.origin_price}
-                                                            onChange={(e) => handleModalInputChange(e)}
-                                                        />
+                                                            onChange={(e) => {
+                                                                e.target.value = e.target.value.replace(/[^0-9]/g, '')
+                                                                handleModalInputChange(e)
+                                                            }}
+                                                            />
                                                     </div>
                                                     <div className="mb-3 col-md-6">
                                                         <label htmlFor="price" className="form-label">售價</label>
@@ -201,10 +206,15 @@ function ProductForm({
                                                             id="price"
                                                             type="number"
                                                             min="0"
+                                                            // 在輸入價格時，透過 replace 來限制不能輸入負數
+                                                            // onInput={(e) => e.target.value = e.target.value.replace(/-/g, '')}
                                                             className="form-control"
                                                             placeholder="請輸入售價"
                                                             value={templateData.price}
-                                                            onChange={(e) => handleModalInputChange(e)}
+                                                            onChange={(e) => {
+                                                                e.target.value = e.target.value.replace(/[^0-9]/g, '')
+                                                                handleModalInputChange(e)
+                                                            }}
                                                         />
                                                     </div>
                                                 </div>

@@ -3,6 +3,7 @@ import axios from 'axios';
 import ProductTable from '../common/ProductTable';
 import { FaEye } from 'react-icons/fa';
 import ProductDetailCard from '../common/ProductDetailCard';
+import Pagination from '../common/Pagination';
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 const API_PATH = import.meta.env.VITE_API_PATH;
@@ -11,13 +12,18 @@ const ProductListPage = () => {
   const [products, setProducts] = useState([]);
   const [tempProduct, setTempProduct] = useState(undefined);
 
+  // 分頁資料
+  const [pagination, setPagination] = useState({});
+
   // 取得產品資料
-  const getProducts = async () => {
+  const getProducts = async (page = 1) => {
     try {
       const response = await axios.get(
-        `${API_BASE}/api/${API_PATH}/admin/products`
+        `${API_BASE}/api/${API_PATH}/admin/products?page=${page}`
       );
       setProducts(response.data.products);
+      // 取得資料後，設定分頁資料。
+      setPagination(response.data.pagination);
       // console.log(response.data);
     } catch (error) {
       console.error('取得產品資料失敗', error);
@@ -81,6 +87,7 @@ const ProductListPage = () => {
             <ProductDetailCard product={tempProduct} />
           </div>
         </div>
+        <Pagination pagination={pagination} onChangePage={getProducts} />
       </>
   );
 
