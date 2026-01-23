@@ -52,6 +52,7 @@ const ProductEditPage = () => {
             setProducts(response.data.products);
             // 取得資料後，設定分頁資料。
             setPagination(response.data.pagination);
+            // console.log(response.data);
         } catch (error) {
             console.error('取得產品資料失敗', error);
         }
@@ -119,9 +120,10 @@ const ProductEditPage = () => {
     // 在 Model 表單中編輯，輸入資料時，更新 templateData 的資料。
     const handleModalInputChange = (e) => {
         const { name, value, type } = e.target;
-        const checked = type === 'checkbox' ? e.target.checked : undefined;
+        // 簡化 checked 判斷，由 setTemplateData 中直接判斷。
+        // const checked = type === 'checkbox' ? e.target.checked : undefined;
         
-        console.log(name, value, checked, type);
+        // console.log(name, value, checked, type);
         // 使用 setState 更新 templateData 的資料。
         setTemplateData((preData) => ({
             ...preData,    // 使用解構賦值方式，保留之前的資料。
@@ -203,11 +205,22 @@ const ProductEditPage = () => {
             const response = method === "post" 
                 ? await axios.post(url, productData)
                 : await axios.put(url, productData);
-            console.log('儲存產品資料成功: ', response.data);
+            // console.log('儲存產品資料成功: ', response.data);
+            // 加入成功的 Alert 提示。
+            const successMsg = modalType === "edit" 
+                ? "編輯產品資料成功"
+                : "新增產品資料成功";
+            alert(successMsg);
+
             getProducts();
             closeModal();
         } catch (error) {
-            console.log('儲存產品資料失敗: ', error);
+            console.error('儲存產品資料失敗: ', error);
+            // 加入 失敗的 Alert 提示。
+            const errorMsg = error.response?.data?.message
+                || error.message
+                || '資料儲存失敗，請檢查輸入資料';
+            alert(`儲存失敗：${errorMsg}`);
         }
     }
 
@@ -215,14 +228,18 @@ const ProductEditPage = () => {
     const deleteProduct = async (id) => {
         try {
             const response = await axios.delete(`${API_BASE}/api/${API_PATH}/admin/product/${id}`);
-            console.log('刪除產品', response.data);
+            // console.log('刪除產品', response.data);
+            alert('刪除產品成功');
+
             // 關閉 Modal 表單元件, 然後重新載入產品。
             closeModal();
             getProducts();
         } catch (err) {
-            // const errorMsg = err.response?.data?.message || err.message;
             console.log('刪除產品失敗: ', err);
-            alert('刪除產品失敗' + err);
+            const errorMsg = err.response?.data?.message 
+                || err.message
+                || '刪除失敗，請稍後再試。';
+            alert(`刪除產品失敗： ${errorMsg}`);
         }
     };
     

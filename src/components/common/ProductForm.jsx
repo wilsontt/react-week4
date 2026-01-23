@@ -66,7 +66,7 @@ function ProductForm({
                                                             輸入圖片網址
                                                         </label>
                                                         <input
-                                                            type="text"
+                                                            type="url"
                                                             id="imageUrl"
                                                             name="imageUrl"
                                                             className="form-control"
@@ -90,7 +90,7 @@ function ProductForm({
                                                                     輸入圖片網址
                                                                 </label>
                                                                 <input
-                                                                    type="text"
+                                                                    type="url"
                                                                     className="form-control"
                                                                     placeholder={`圖片網址${index + 1}`}
                                                                     value={url}

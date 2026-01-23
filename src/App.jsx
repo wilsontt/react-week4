@@ -158,17 +158,26 @@ function App() {
 
   // 處理登出
   const handleLogout = () => {
-    // 清除 cookie 中的 token
-    document.cookie = 'hexToken=; max-age=0; path=/;';
-    // 清除 axios 的 Authorization header
-    delete axios.defaults.headers.common["Authorization"];
-    // 設定登入狀態 false
-    setIsAuth(false);
-    // 重置表單資料
-    setFormData({
-      username: '',
-      password: '',
-    });
+    const logout = async () => {
+      try {
+        // 使用 logout API
+        await axios.post(`${API_BASE}/logout`); 
+        // 清除 cookie 中的 token
+        document.cookie = 'hexToken=; max-age=0; path=/;';
+        // 清除 axios 的 Authorization header
+        delete axios.defaults.headers.common["Authorization"];
+        // 設定登入狀態 false
+        setIsAuth(false);
+        // 重置表單資料
+        setFormData({
+          username: '',
+          password: '',
+        });
+      } catch (error) {
+        console.error('登出 API 調用失敗: ', error);
+      }
+    }
+    logout();    
   };
 
   return (

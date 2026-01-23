@@ -3,7 +3,11 @@
 傳入參數：pagination、onChangePage：分頁變更事件處理函數
 */
 
+// console.log(import.meta.env.VITE_API_BASE);
+// console.log(import.meta.env.VITE_API_PATH);
+
 function Pagination({ pagination, onChangePage}) {
+
     // 分頁變更事件處理函數，關閉預設行為。
     const handlePageClick = (e, page) => {
         e.preventDefault();
