@@ -119,7 +119,7 @@ const ProductEditPage = () => {
 
     // 在 Model 表單中編輯，輸入資料時，更新 templateData 的資料。
     const handleModalInputChange = (e) => {
-        const { name, value, type } = e.target;
+        const { name, value, type, checked } = e.target;
         // 簡化 checked 判斷，由 setTemplateData 中直接判斷。
         // const checked = type === 'checkbox' ? e.target.checked : undefined;
         
@@ -131,7 +131,37 @@ const ProductEditPage = () => {
         }));
     };
 
-    // 編輯圖片
+    // 上傳圖片檔案，限制SIZE <= 3MB. 且格式為 jpg, jpeg, png。
+    const handleModalImageFileUpload = async (e) => {
+        // 取得檔案
+        const file = e.target.files[0];
+        // check file size <= 3MB.
+        if (file.size > 3 * 1024 * 1024) {
+            alert('圖片大小不能超過3MB');
+            return;
+        }
+        // check file format jpg, jpeg, png.
+        if (!file.type.includes('image/')) {
+            alert('圖片格式不正確，圖片只能上傳：jpg, jpeg, png 格式。');
+            return;
+        }
+        // 上傳圖片，並取得圖片網址。
+        const formData = new FormData();
+        formData.append('file-to-upload', file);
+        try {
+            const response = await axios.post(`${API_BASE}/api/${API_PATH}/admin/upload`, formData);
+            // console.log(response.data);
+            // 上傳圖片成功後，更新 templateData 的資料。
+            setTemplateData((pre) => ({
+                ...pre,
+                imageUrl: response.data.imageUrl,
+            }));
+        } catch (error) {
+            console.error('上傳圖片失敗: ', error);
+        }
+    }
+
+    // 編輯限制圖片數量最多5張，最少1張，且最後一張不能空白。
     const handleModalImageChange = (index, value) => {
         setTemplateData((pre) => {
             const newImages = [...pre.imagesUrl];
@@ -320,7 +350,8 @@ const ProductEditPage = () => {
             {/* 將 ProductEditPage 的產品編輯（Modal表單）功能，封裝成 ProductForm 元件，並在 ProductEditPage 中使用。 */}
             <ProductForm 
                 modalType={modalType} templateData={templateData} productModalRef={productModalRef} 
-                handleModalInputChange={handleModalInputChange} handleModalImageChange={handleModalImageChange} 
+                handleModalInputChange={handleModalInputChange} 
+                handleModalImageFileUpload={handleModalImageFileUpload} handleModalImageChange={handleModalImageChange} 
                 handleAddImage={handleAddImage} handleRemoveImage={handleRemoveImage} closeModal={closeModal} 
                 deleteProduct={deleteProduct} updateProduct={updateProduct} />
 

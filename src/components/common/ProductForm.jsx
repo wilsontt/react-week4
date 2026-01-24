@@ -11,7 +11,7 @@
  */
 
 function ProductForm({ 
-    modalType, templateData, productModalRef, handleModalInputChange, 
+    modalType, templateData, productModalRef, handleModalInputChange, handleModalImageFileUpload, 
     handleModalImageChange, handleAddImage, handleRemoveImage, closeModal, 
     deleteProduct, updateProduct }) {
 
@@ -60,6 +60,19 @@ function ProductForm({
                                         <div className="row">
                                             {/* 左側：圖片區塊 */}
                                             <div className="col-sm-4">
+                                                <div>
+                                                    <label htmlFor="imageFile" className="form-label">
+                                                        上傳圖片
+                                                    </label>
+                                                    <input
+                                                        type="file"
+                                                        accept=".jpg, .jpeg, .png"
+                                                        className="form-control"
+                                                        id="imageFile"
+                                                        name="imageFile"
+                                                        onChange={(e) => handleModalImageFileUpload(e)}
+                                                    />
+                                                </div>
                                                 <div className="mb-2">
                                                     <div className="mb-3">
                                                         <label htmlFor="imageUrl" className="form-label">
