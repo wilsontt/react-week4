@@ -260,17 +260,6 @@ function ProductForm({
                                                 <div className="row">
                                                     <div className="mb-3 col-md-6">
                                                         <label htmlFor="rating" className="form-label">產品評比分數 1-5顆星</label>
-                                                        {/* <input
-                                                            name="rating"
-                                                            id="rating"
-                                                            type="number"
-                                                            placeholder="1顆星為最低分，5顆星為最高分。"
-                                                            min="1"
-                                                            max="5"
-                                                            className="form-control"
-                                                            value={templateData.rating}
-                                                            onChange={(e) => handleModalInputChange(e)}
-                                                        /> */}
                                                         <div className="d-flex gap-1">
                                                             {[1, 2, 3, 4, 5].map((star) => (
                                                                 <span
