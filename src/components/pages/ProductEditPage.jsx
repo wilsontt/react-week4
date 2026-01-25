@@ -87,15 +87,15 @@ const ProductEditPage = () => {
         // 設定然後綁定至 Modal 表單元件中。
         setModalType(type);
         if (product) {
-            setTemplateData((pre) => ({
-                // ...pre,    // openModal 有傳入 product，templateData 不用保留原先的資料，只要保留傳入時的資料。
-                ...product, 
-                // 確保 imagesUrl 至少有一個空字串，方便使用者輸入
-                imagesUrl:
-                product.imagesUrl && product.imagesUrl.length > 0
-                    ? product.imagesUrl
-                    : [''],
-            }));
+            const rawImages = (product.imagesUrl || []).filter(Boolean);
+            const mainImage = product.imageUrl || rawImages[0] || "";
+            const subImages = product.imageUrl ? rawImages : rawImages.slice(1);
+
+            setTemplateData({
+                ...product,
+                imageUrl: mainImage,
+                imagesUrl: subImages.length > 0 ? subImages : [''],
+            });
         } else {
             // 新增時，確保 imagesUrl 至少有一個空字串，方便使用者輸入
             setTemplateData({
@@ -131,10 +131,18 @@ const ProductEditPage = () => {
         }));
     };
 
+    const countTotalImages = (data) => {
+        const subCount = data.imagesUrl.filter((url) => url).length;
+        return 1 + subCount;
+    };
+
     // 上傳圖片檔案，限制SIZE <= 3MB. 且格式為 jpg, jpeg, png。
     const handleModalImageFileUpload = async (e) => {
         // 取得檔案
         const file = e.target.files[0];
+        if (!file) {
+            return;
+        }
         // check file size <= 3MB.
         if (file.size > 3 * 1024 * 1024) {
             alert('圖片大小不能超過3MB');
@@ -152,10 +160,34 @@ const ProductEditPage = () => {
             const response = await axios.post(`${API_BASE}/api/${API_PATH}/admin/upload`, formData);
             // console.log(response.data);
             // 上傳圖片成功後，更新 templateData 的資料。
-            setTemplateData((pre) => ({
-                ...pre,
-                imageUrl: response.data.imageUrl,
-            }));
+            setTemplateData((pre) => {
+                const uploadedUrl = response.data.imageUrl;
+                if (!uploadedUrl) {
+                    return pre;
+                }
+                const totalCount = countTotalImages(pre);
+                if (!pre.imageUrl) {
+                    return {
+                        ...pre,
+                        imageUrl: uploadedUrl,
+                    };
+                }
+                if (totalCount >= 5) {
+                    alert('圖片總數已達上限 5 張');
+                    return pre;
+                }
+                const newImages = [...pre.imagesUrl];
+                const emptyIndex = newImages.findIndex((url) => !url);
+                if (emptyIndex !== -1) {
+                    newImages[emptyIndex] = uploadedUrl;
+                } else {
+                    newImages.push(uploadedUrl);
+                }
+                return {
+                    ...pre,
+                    imagesUrl: newImages,
+                };
+            });
         } catch (error) {
             console.error('上傳圖片失敗: ', error);
         }
@@ -169,7 +201,12 @@ const ProductEditPage = () => {
 
             // 優化 handleModalImageChange
             // 限制圖片最多只能5張，且最後一張不能空白。
-            if (value !== "" && index === newImages.length -1 && newImages.length < 5) {
+            const totalCount = countTotalImages({
+                ...pre,
+                imagesUrl: newImages,
+            });
+            const hasEmptySlot = newImages.some((url) => !url);
+            if (value !== "" && index === newImages.length - 1 && totalCount < 5 && !hasEmptySlot) {
                 newImages.push(""); // 滿足上述 if 條件，自動新增一個空的Input輸入框。
             }
 
@@ -187,6 +224,16 @@ const ProductEditPage = () => {
     // 編輯圖片-新增圖片
     const handleAddImage = () => {
         setTemplateData((pre) => { 
+            const totalCount = countTotalImages(pre);
+            if (totalCount >= 5) {
+                alert('圖片總數已達上限 5 張');
+                return pre;
+            }
+            const lastSubImage = pre.imagesUrl[pre.imagesUrl.length - 1] || "";
+            if (lastSubImage === "") {
+                alert('請先填寫上一張圖片網址');
+                return pre;
+            }
             const newImage = [...pre.imagesUrl];
             newImage.push(""); // 滿足上述 if 條件，自動新增一個空的Input輸入框。
             return {

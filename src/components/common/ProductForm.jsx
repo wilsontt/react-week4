@@ -15,6 +15,11 @@ function ProductForm({
     handleModalImageChange, handleAddImage, handleRemoveImage, closeModal, 
     deleteProduct, updateProduct }) {
 
+    const totalImages = 1 + templateData.imagesUrl.filter((url) => url).length;
+    const lastSubImage = templateData.imagesUrl[templateData.imagesUrl.length - 1] || "";
+    const canAddMoreImages = totalImages < 5;
+    const canAppendSubImage = canAddMoreImages && lastSubImage !== "";
+
     // 優化 ProductForm 元件，將產品新增/編輯表單功能，封裝成 ProductForm 元件，並在 ProductEditPage 中使用。
     return (
         <>
@@ -60,10 +65,8 @@ function ProductForm({
                                         <div className="row">
                                             {/* 左側：圖片區塊 */}
                                             <div className="col-sm-4">
+                                                <label htmlFor="imageFile" className="form-label">上傳圖片</label>
                                                 <div>
-                                                    <label htmlFor="imageFile" className="form-label">
-                                                        上傳圖片
-                                                    </label>
                                                     <input
                                                         type="file"
                                                         accept=".jpg, .jpeg, .png"
@@ -73,21 +76,19 @@ function ProductForm({
                                                         onChange={(e) => handleModalImageFileUpload(e)}
                                                     />
                                                 </div>
+                                                <div className="mb-3">
+                                                    {/* <label htmlFor="imageUrl" className="form-label">輸入圖片網址</label> */}
+                                                    <input
+                                                        type="url"
+                                                        id="imageUrl"
+                                                        name="imageUrl"
+                                                        className="form-control"
+                                                        placeholder="請輸入圖片連結"
+                                                        value={templateData.imageUrl}
+                                                        onChange={(e) => handleModalInputChange(e)}
+                                                    />
+                                                </div>
                                                 <div className="mb-2">
-                                                    <div className="mb-3">
-                                                        <label htmlFor="imageUrl" className="form-label">
-                                                            輸入圖片網址
-                                                        </label>
-                                                        <input
-                                                            type="url"
-                                                            id="imageUrl"
-                                                            name="imageUrl"
-                                                            className="form-control"
-                                                            placeholder="請輸入圖片連結"
-                                                            value={templateData.imageUrl}
-                                                            onChange={(e) => handleModalInputChange(e)}
-                                                        />
-                                                    </div>
                                                     {
                                                         // 判斷是否存在主圖，如果存在則顯示圖片。
                                                         templateData.imageUrl && (
@@ -122,9 +123,7 @@ function ProductForm({
                                                     }
                                                     {
                                                         // 優化 handleAddImage：限制圖片最多只能5張，如果小於5張，則顯示新增圖片按鈕。
-                                                        templateData.imagesUrl.length < 5 &&
-                                                        // 限制最後一張圖片不能空白才能按新增按鈕，避免一直按新增。
-                                                        templateData.imagesUrl[templateData.imagesUrl.length - 1] !== "" && (
+                                                        canAppendSubImage && (
                                                             <button
                                                                 type="button"
                                                                 className="btn btn-outline-primary btn-sm d-block w-100"
@@ -199,7 +198,7 @@ function ProductForm({
                                                         <input
                                                             name="origin_price"
                                                             id="origin_price"
-                                                            type="number"
+                                                            type="text"
                                                             min="0"
                                                             // 在輸入價格時，透過 replace 來限制不能輸入負數
                                                             // onInput={(e) => e.target.value = e.target.value.replace(/-/g, '')}
@@ -217,7 +216,7 @@ function ProductForm({
                                                         <input
                                                             name="price"
                                                             id="price"
-                                                            type="number"
+                                                            type="text"
                                                             min="0"
                                                             // 在輸入價格時，透過 replace 來限制不能輸入負數
                                                             // onInput={(e) => e.target.value = e.target.value.replace(/-/g, '')}
@@ -244,6 +243,7 @@ function ProductForm({
                                                         onChange={(e) => handleModalInputChange(e)}
                                                     ></textarea>
                                                 </div>
+
                                                 <div className="mb-3">
                                                     <label htmlFor="content" className="form-label">說明內容</label>
                                                     <textarea
@@ -255,6 +255,7 @@ function ProductForm({
                                                         onChange={(e) => handleModalInputChange(e)}
                                                     ></textarea>
                                                 </div>
+
                                                 <div className="mb-3">
                                                     <div className="form-check">
                                                         <input
