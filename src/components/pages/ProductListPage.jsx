@@ -43,7 +43,15 @@ const ProductListPage = () => {
     const columns = [
         {key: 'title',        label: '產品名稱',  className: 'text-left'},
         {key: 'origin_price', label: '原價',     className: 'text-center'},
-        {key: 'price',        label: '售價',     className: 'text-center'},
+      { key: 'price', label: '售價', className: 'text-center' },
+      {
+        key: 'rating', label: '評分', className: 'text-center',
+        render: (item) => (
+          <span className="text-warning">
+            {item.rating} 顆星
+          </span>
+        ),
+      },
         {
             key: 'is_enabled',
             label: '是否啟用',

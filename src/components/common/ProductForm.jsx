@@ -10,6 +10,8 @@
  * @param {Function} onRemoveImage - 刪除圖片處理函數
  */
 
+import { FaStar, FaRegStar } from "react-icons/fa";
+
 function ProductForm({ 
     modalType, templateData, productModalRef, handleModalInputChange, handleModalImageFileUpload, 
     handleModalImageChange, handleAddImage, handleRemoveImage, closeModal, 
@@ -255,22 +257,57 @@ function ProductForm({
                                                         onChange={(e) => handleModalInputChange(e)}
                                                     ></textarea>
                                                 </div>
-
-                                                <div className="mb-3">
-                                                    <div className="form-check">
-                                                        <input
-                                                            name="is_enabled"
-                                                            id="is_enabled"
-                                                            className="form-check-input"
-                                                            type="checkbox"
-                                                            checked={templateData.is_enabled}
+                                                <div className="row">
+                                                    <div className="mb-3 col-md-6">
+                                                        <label htmlFor="rating" className="form-label">產品評比分數 1-5顆星</label>
+                                                        {/* <input
+                                                            name="rating"
+                                                            id="rating"
+                                                            type="number"
+                                                            placeholder="1顆星為最低分，5顆星為最高分。"
+                                                            min="1"
+                                                            max="5"
+                                                            className="form-control"
+                                                            value={templateData.rating}
                                                             onChange={(e) => handleModalInputChange(e)}
-                                                        />
-                                                        <label className="form-check-label" htmlFor="is_enabled">
-                                                            是否啟用
-                                                        </label>
+                                                        /> */}
+                                                        <div className="d-flex gap-1">
+                                                            {[1, 2, 3, 4, 5].map((star) => (
+                                                                <span
+                                                                    key={star}
+                                                                    onClick={() => handleModalInputChange({
+                                                                            target: { name: 'rating', value: star, type: 'number' }
+                                                                        })
+                                                                    }
+                                                                    style={{ cursor: 'pointer', fontSize: '24px'}}
+                                                                    >
+                                                                        {star <= (templateData.rating || 0) ? (
+                                                                            <FaStar className="text-warning" />
+                                                                        ) : (
+                                                                            <FaRegStar className="text-secondary" />
+                                                                        )}
+                                                                </span>
+                                                            ))}
+                                                        </div>
+                                                        
+                                                    </div>
+                                                    <div className="mb-3 col-md-6">
+                                                        <div className="form-check">
+                                                            <input
+                                                                name="is_enabled"
+                                                                id="is_enabled"
+                                                                className="form-check-input"
+                                                                type="checkbox"
+                                                                checked={templateData.is_enabled}
+                                                                onChange={(e) => handleModalInputChange(e)}
+                                                            />
+                                                            <label className="form-check-label" htmlFor="is_enabled">
+                                                                是否啟用
+                                                            </label>
+                                                        </div>
                                                     </div>
                                                 </div>
+
                                             </div>
                                         </div>
                                     </>

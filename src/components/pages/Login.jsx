@@ -56,44 +56,44 @@ function Login({
     });
 
     return (
-
-        
-        <div className='container login'>
-            <h2 className="mb-3 font-weight-normal">Please Login 請先登入</h2>
-            <form className="form-floating" onSubmit={(e) => onSubmit(e)}>
-                <div className="form-floating">
-                    <input
-                        type="email"
-                        className="form-control w-100 mb-3 text-left"
-                        name="username"
-                        placeholder="name@example.com"
-                        value={formData.username}
-                        onChange={(e) => handleInputChange(e)}
-                        required
-                        title="請輸入 EMAIL 帳號"
-                        autoComplete="email"
-                    />
-                    <label htmlFor="username">Email address</label>
-                </div>
-                <div className="form-floating">
-                    <input
-                        type="password"
-                        className="form-control w-100 mb-3 text-left"
-                        name="password"
-                        placeholder="Password"
-                        value={formData.password}
-                        onChange={(e) => handleInputChange(e)}
-                        required
-                        title="請輸入密碼"
-                        autoComplete="current-password"
-                    />
-                    <label htmlFor="password">Password</label>
-                </div>
-                <button className="w-100 mt-3 btn btn-lg btn-primary" type="submit">
-                    Login 登入
-                </button>
-            </form>
-        </div>
+        <>
+            <div className='container login'>
+                <h2 className="mb-3 font-weight-normal">Please Login 請先登入</h2>
+                <form className="form-floating" onSubmit={(e) => onSubmit(e)}>
+                    <div className="form-floating">
+                        <input
+                            type="email"
+                            className="form-control w-100 mb-3 text-left"
+                            name="username"
+                            placeholder="name@example.com"
+                            value={formData.username}
+                            onChange={(e) => handleInputChange(e)}
+                            required
+                            title="請輸入 EMAIL 帳號"
+                            autoComplete="email"
+                        />
+                        <label htmlFor="username">Email address</label>
+                    </div>
+                    <div className="form-floating">
+                        <input
+                            type="password"
+                            className="form-control w-100 mb-3 text-left"
+                            name="password"
+                            placeholder="Password"
+                            value={formData.password}
+                            onChange={(e) => handleInputChange(e)}
+                            required
+                            title="請輸入密碼"
+                            autoComplete="current-password"
+                        />
+                        <label htmlFor="password">Password</label>
+                    </div>
+                    <button className="w-100 mt-3 btn btn-lg btn-primary" type="submit">
+                        Login 登入
+                    </button>
+                </form>
+            </div>  
+        </>
     );
 };
 

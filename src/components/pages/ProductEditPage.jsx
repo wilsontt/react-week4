@@ -23,6 +23,7 @@ const INITIAL_TEMPLATE_DATA = {
     unit: "",
     description: "",
     content: "",
+    rating: 0,
     is_enabled: false,
     imageUrl: "",
     imagesUrl: [],
@@ -265,6 +266,7 @@ const ProductEditPage = () => {
             price: Number(templateData.price),
             is_enabled: templateData.is_enabled ? 1 : 0,
             imagesUrl: templateData.imagesUrl.filter(url => url !== ""),  // 過濾掉空的圖片網址。
+            rating: Number(templateData.rating), // 將評分轉換為數字。
         }
     }
 
@@ -289,7 +291,7 @@ const ProductEditPage = () => {
                 : "新增產品資料成功";
             alert(successMsg);
 
-            getProducts();
+            getProducts(pagination.current_page);
             closeModal();
         } catch (error) {
             console.error('儲存產品資料失敗: ', error);
@@ -330,6 +332,13 @@ const ProductEditPage = () => {
         {key: 'title',        label: '產品名稱',  className: 'text-left'},
         {key: 'origin_price', label: '原價',     className: 'text-center'},
         {key: 'price',        label: '售價',     className: 'text-center'},
+        { key: 'rating',      label: '評分',     className: 'text-center', 
+            render: (item) => (
+                <span className="text-warning">
+                    {item.rating} 顆星
+                </span>
+            ),
+        },
         {
             key: 'is_enabled',
             label: '是否啟用',

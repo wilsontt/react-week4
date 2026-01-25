@@ -68,16 +68,6 @@ function App() {
   const [isAuth, setIsAuth] = useState(false);
 
 
-  // 處理表單輸入
-  // const handleInputChange = (e) => {
-  //   const { name, value } = e.target;
-  //   setFormData((preData) => ({
-  //     ...preData,     // 保留之前的資料
-  //     [name]: value, // 更新指定的欄位
-  //   }));
-  // };
-
-
   
   // 登入狀態檢查與權限驗證
   useEffect(() => {
